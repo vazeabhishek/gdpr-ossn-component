@@ -1,0 +1,566 @@
+/* ============================================================
+   OssnGDPR – Component Stylesheet
+   ============================================================ */
+
+/* ── Variables ───────────────────────────────────────────────── */
+:root {
+    --gdpr-z-banner:  9990;
+    --gdpr-z-modal:   9999;
+    --gdpr-radius:    8px;
+    --gdpr-shadow:    0 4px 24px rgba(0,0,0,.35);
+    --gdpr-transition: .2s ease;
+    --gdpr-toggle-w:  48px;
+    --gdpr-toggle-h:  26px;
+}
+
+/* ── Cookie Banner ───────────────────────────────────────────── */
+.ossn-gdpr-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: var(--gdpr-z-banner);
+    padding: 16px 24px;
+    box-shadow: 0 -2px 16px rgba(0,0,0,.4);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.ossn-gdpr-banner-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.ossn-gdpr-banner-text {
+    flex: 1 1 300px;
+}
+
+.ossn-gdpr-banner-title {
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.ossn-gdpr-banner-text p {
+    margin: 4px 0;
+    opacity: .9;
+}
+
+.ossn-gdpr-banner-links a {
+    color: inherit;
+    text-decoration: underline;
+    font-size: 12px;
+    opacity: .8;
+}
+
+.ossn-gdpr-banner-links a:hover {
+    opacity: 1;
+}
+
+.ossn-gdpr-banner-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.gdpr-inline-form {
+    display: inline;
+    margin: 0;
+    padding: 0;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────── */
+.ossn-gdpr-btn {
+    display: inline-block;
+    padding: 9px 18px;
+    border: 2px solid transparent;
+    border-radius: var(--gdpr-radius);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity var(--gdpr-transition), transform var(--gdpr-transition);
+    white-space: nowrap;
+    line-height: 1.4;
+}
+
+.ossn-gdpr-btn:hover {
+    opacity: .88;
+    transform: translateY(-1px);
+}
+
+.ossn-gdpr-btn:active {
+    transform: translateY(0);
+}
+
+.ossn-gdpr-btn-accept {
+    color: #fff;
+    /* background set inline from admin settings */
+}
+
+.ossn-gdpr-btn-reject {
+    background: transparent;
+    border-color: rgba(255,255,255,.6);
+    color: inherit;
+}
+
+.ossn-gdpr-btn-custom {
+    background: transparent;
+    border-color: rgba(255,255,255,.4);
+    color: inherit;
+    font-weight: 400;
+    font-size: 13px;
+}
+
+.ossn-gdpr-btn-danger {
+    background: #c0392b;
+    color: #fff;
+}
+
+.ossn-gdpr-btn-danger:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ── Modal ───────────────────────────────────────────────────── */
+.ossn-gdpr-modal {
+    position: fixed;
+    inset: 0;
+    z-index: var(--gdpr-z-modal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ossn-gdpr-modal[hidden] {
+    display: none;
+}
+
+.ossn-gdpr-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.6);
+    backdrop-filter: blur(3px);
+}
+
+.ossn-gdpr-modal-box {
+    position: relative;
+    background: #fff;
+    color: #222;
+    border-radius: var(--gdpr-radius);
+    box-shadow: var(--gdpr-shadow);
+    padding: 28px 32px;
+    width: 90%;
+    max-width: 540px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.ossn-gdpr-modal-box h3 {
+    margin-top: 0;
+    font-size: 20px;
+}
+
+.ossn-gdpr-modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.ossn-gdpr-modal-actions .ossn-gdpr-btn-reject {
+    border-color: #ccc;
+    color: #555;
+}
+
+/* ── Category toggles ────────────────────────────────────────── */
+.ossn-gdpr-category {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.ossn-gdpr-category:last-child {
+    border-bottom: none;
+}
+
+.ossn-gdpr-category-info strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+}
+
+.ossn-gdpr-category-info p {
+    margin: 0;
+    font-size: 13px;
+    color: #555;
+}
+
+/* Toggle switch */
+.ossn-gdpr-toggle {
+    position: relative;
+    display: inline-block;
+    width: var(--gdpr-toggle-w);
+    height: var(--gdpr-toggle-h);
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.ossn-gdpr-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+}
+
+.ossn-gdpr-toggle-slider {
+    position: absolute;
+    inset: 0;
+    background: #ccc;
+    border-radius: 34px;
+    cursor: pointer;
+    transition: background var(--gdpr-transition);
+}
+
+.ossn-gdpr-toggle-slider::before {
+    content: '';
+    position: absolute;
+    height: 20px;
+    width: 20px;
+    left: 3px;
+    bottom: 3px;
+    background: #fff;
+    border-radius: 50%;
+    transition: transform var(--gdpr-transition);
+}
+
+.ossn-gdpr-toggle input:checked + .ossn-gdpr-toggle-slider {
+    background: #27ae60;
+}
+
+.ossn-gdpr-toggle input:checked + .ossn-gdpr-toggle-slider::before {
+    transform: translateX(22px);
+}
+
+.ossn-gdpr-toggle input:disabled + .ossn-gdpr-toggle-slider {
+    background: #27ae60;
+    cursor: default;
+    opacity: .75;
+}
+
+/* ── Policy pages ────────────────────────────────────────────── */
+.ossn-gdpr-policy-page {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+.ossn-gdpr-policy-body h3 {
+    margin-top: 24px;
+}
+
+.ossn-gdpr-policy-body ul {
+    padding-left: 20px;
+}
+
+.ossn-gdpr-manage-link {
+    margin-top: 24px;
+    font-size: 14px;
+}
+
+.ossn-gdpr-cookie-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.ossn-gdpr-cookie-table th,
+.ossn-gdpr-cookie-table td {
+    border: 1px solid #ddd;
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.ossn-gdpr-cookie-table th {
+    background: #f5f5f5;
+    font-weight: 600;
+}
+
+/* ── User privacy tools hub ──────────────────────────────────── */
+.ossn-gdpr-user-tools {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+.ossn-gdpr-tool-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+    margin: 24px 0;
+}
+
+.ossn-gdpr-tool-card {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: var(--gdpr-radius);
+    padding: 22px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    transition: box-shadow var(--gdpr-transition);
+}
+
+.ossn-gdpr-tool-card:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,.12);
+}
+
+.ossn-gdpr-tool-card-danger {
+    border-color: #f5c6cb;
+}
+
+.ossn-gdpr-tool-icon {
+    font-size: 32px;
+    display: block;
+    margin-bottom: 12px;
+    color: #555;
+}
+
+.ossn-gdpr-tool-card h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+}
+
+.ossn-gdpr-tool-card p {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 16px;
+}
+
+/* ── Warning box ─────────────────────────────────────────────── */
+.ossn-gdpr-warning-box {
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    border-left: 4px solid #ffc107;
+    border-radius: var(--gdpr-radius);
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+.ossn-gdpr-warning-box .fa {
+    color: #856404;
+    margin-right: 6px;
+}
+
+/* ── Danger zone ─────────────────────────────────────────────── */
+.ossn-gdpr-danger-zone h2 {
+    color: #c0392b;
+}
+
+/* ── Form fields ─────────────────────────────────────────────── */
+.ossn-gdpr-field {
+    margin-bottom: 16px;
+}
+
+.ossn-gdpr-field label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.ossn-gdpr-field input[type="text"],
+.ossn-gdpr-field input[type="password"],
+.ossn-gdpr-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.ossn-gdpr-field textarea {
+    resize: vertical;
+}
+
+.ossn-gdpr-field-color label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: normal;
+}
+
+.ossn-gdpr-field-color input[type="color"] {
+    width: 48px;
+    height: 36px;
+    padding: 2px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.ossn-gdpr-field-toggle label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.ossn-gdpr-field-checkbox label {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-weight: normal;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.ossn-gdpr-form-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+/* ── Admin panel ─────────────────────────────────────────────── */
+.ossn-gdpr-admin-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+.ossn-gdpr-admin-form fieldset {
+    border: 1px solid #ddd;
+    border-radius: var(--gdpr-radius);
+    padding: 18px 20px;
+    margin-bottom: 24px;
+}
+
+.ossn-gdpr-admin-form legend {
+    font-weight: 700;
+    font-size: 15px;
+    padding: 0 8px;
+}
+
+.ossn-gdpr-admin-form hr {
+    border: none;
+    border-top: 1px solid #eee;
+    margin: 14px 0;
+}
+
+.ossn-gdpr-admin-submit {
+    margin-top: 8px;
+}
+
+.ossn-gdpr-hint {
+    font-size: 13px;
+    color: #666;
+    margin-top: 0;
+}
+
+/* ── Miscellaneous ───────────────────────────────────────────── */
+.ossn-gdpr-policy-links {
+    margin-top: 24px;
+    font-size: 13px;
+}
+
+.ossn-gdpr-policy-links a {
+    color: #3498db;
+    text-decoration: none;
+}
+
+.ossn-gdpr-policy-links a:hover {
+    text-decoration: underline;
+}
+
+.ossn-gdpr-quick-choices {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.ossn-gdpr-or-divider {
+    text-align: center;
+    color: #888;
+    font-size: 13px;
+    position: relative;
+    margin: 4px 0 16px;
+}
+
+.ossn-gdpr-current-consent {
+    background: #e8f4fd;
+    border: 1px solid #bee3f8;
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+/* ── License status badges ───────────────────────────────────── */
+.ossn-gdpr-license-badge {
+    padding: 12px 16px;
+    border-radius: var(--gdpr-radius);
+    margin-bottom: 20px;
+    font-size: 14px;
+    border-left: 4px solid transparent;
+}
+
+.ossn-gdpr-license-ok {
+    background: #eafaf1;
+    border-left-color: #27ae60;
+    color: #1e8449;
+}
+
+.ossn-gdpr-license-trial {
+    background: #fef9e7;
+    border-left-color: #f39c12;
+    color: #7d6608;
+}
+
+.ossn-gdpr-license-expired {
+    background: #fdedec;
+    border-left-color: #c0392b;
+    color: #922b21;
+}
+
+.ossn-gdpr-license-fieldset {
+    border: 1px solid #ddd;
+    border-radius: var(--gdpr-radius);
+    padding: 18px 20px;
+    margin-bottom: 24px;
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 600px) {
+    .ossn-gdpr-banner-inner {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .ossn-gdpr-banner-actions {
+        flex-direction: column;
+    }
+
+    .ossn-gdpr-btn {
+        text-align: center;
+        width: 100%;
+    }
+
+    .ossn-gdpr-modal-box {
+        padding: 18px;
+    }
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component xmlns="http://www.opensource-socialnetwork.org/v/3.0">
+    <name>OssnGDPR</name>
+    <id>OssnGDPR</id>
+    <author>OSSN Developer</author>
+    <description>GDPR compliance plugin for OSSN. Provides cookie consent banner, consent logging, privacy and cookie policy pages, user data export, right to erasure, and an admin configuration panel.</description>
+    <license>Commercial — Not Free Software</license>
+    <author_url>https://github.com/</author_url>
+    <license_url></license_url>
+    <version>1.0.0</version>
+    <requires>
+        <type>ossn_version</type>
+        <version>9.0</version>
+    </requires>
+</component>

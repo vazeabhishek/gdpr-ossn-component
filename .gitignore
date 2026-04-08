@@ -1,0 +1,30 @@
+# Development & Testing
+keygen.php
+test.php
+basic_req.txt
+before_ship.txt
+link.txt
+
+# Docker runtime data
+docker/ossn-src/
+*.env
+.env.local
+
+# IDE & Editor
+.vscode/
+.idea/
+*.sublime-*
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.cache

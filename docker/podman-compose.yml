@@ -1,0 +1,80 @@
+# OssnGDPR — Local Development Stack
+# ─────────────────────────────────────────────────────────────────────────────
+# Usage:
+#   podman-compose up -d          start everything
+#   podman-compose logs -f ossn   watch OSSN logs
+#   podman-compose down           stop and remove containers
+#   podman-compose down -v        stop and remove containers + volumes (full reset)
+#
+# OSSN will be available at:  http://localhost:8082
+# phpMyAdmin will be at:      http://localhost:8083
+#
+# Default admin credentials:
+#   Username:  admin
+#   Password:  GdprAdmin123!
+# ─────────────────────────────────────────────────────────────────────────────
+
+version: "3.8"
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: ossn-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE:      ossn_db
+      MYSQL_USER:          ossn_user
+      MYSQL_PASSWORD:      ossn_pass
+    volumes:
+      - ossn-mysql-data:/var/lib/mysql
+    ports:
+      - "3307:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-prootpass"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  ossn:
+    build:
+      # Build context is the project root so Dockerfile can reach OssnGDPR/ and docker/ossn-src/
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: ossn-app
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      OSSN_DB_HOST:     mysql
+      OSSN_DB_NAME:     ossn_db
+      OSSN_DB_USER:     ossn_user
+      OSSN_DB_PASS:     ossn_pass
+      OSSN_SITE_URL:    http://localhost:8082
+      OSSN_ADMIN_EMAIL: admin@localhost.dev
+      OSSN_ADMIN_PASS:  GdprAdmin123!
+    ports:
+      - "8082:80"
+    volumes:
+      - ossn-data:/var/ossn-data
+      # Live-reload the plugin during development — changes apply without rebuild
+      - ../OssnGDPR:/var/www/html/components/OssnGDPR:z
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: ossn-phpmyadmin
+    restart: unless-stopped
+    depends_on:
+      - mysql
+    environment:
+      PMA_HOST:     mysql
+      PMA_PORT:     3306
+      PMA_USER:     root
+      PMA_PASSWORD: rootpass
+    ports:
+      - "8083:80"
+
+volumes:
+  ossn-mysql-data:
+  ossn-data:
